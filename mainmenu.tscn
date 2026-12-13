@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://v25w6hyy6e0f"]
+
+[ext_resource type="Texture2D" uid="uid://c7vu5xe4u0o74" path="res://2026_12_06_0vm_Kleki (1).png" id="1_cmhrf"]
+[ext_resource type="Script" uid="uid://fhylxx5iclxi" path="res://mainmenu.gd" id="1_d2nv2"]
+[ext_resource type="StyleBox" uid="uid://cfc2hy7gokge6" path="res://new_style_box_flat.tres" id="3_wgsso"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_csak8"]
+font_size = 58
+
+[sub_resource type="LabelSettings" id="LabelSettings_loui3"]
+font_size = 36
+
+[node name="Control" type="Control" unique_id=723580320]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d2nv2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1070524019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1492977724]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 32.0
+offset_right = 598.0
+offset_bottom = 233.0
+text = "not quite my tempo"
+label_settings = SubResource("LabelSettings_csak8")
+
+[node name="Label2" type="Label" parent="." unique_id=850559257]
+layout_mode = 0
+offset_left = 50.999992
+offset_top = 111.999985
+offset_right = 606.0
+offset_bottom = 194.0
+rotation = 0.06783367
+text = "a rhythm game"
+label_settings = SubResource("LabelSettings_loui3")
+
+[node name="202612060VmKleki(1)" type="Sprite2D" parent="." unique_id=242204241]
+position = Vector2(817, 450)
+texture = ExtResource("1_cmhrf")
+
+[node name="Button" type="Button" parent="." unique_id=1982087133]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 241.0
+offset_right = 231.0
+offset_bottom = 364.0
+theme_override_font_sizes/font_size = 82
+theme_override_styles/normal = ExtResource("3_wgsso")
+text = "play"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

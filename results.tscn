@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cwfllts8uki75"]
+
+[ext_resource type="Script" uid="uid://b5u3doch7upo6" path="res://results.gd" id="1_amp1b"]
+[ext_resource type="StyleBox" uid="uid://cfc2hy7gokge6" path="res://new_style_box_flat.tres" id="2_mabgl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_csak8"]
+font_size = 40
+
+[node name="Results" type="Control" unique_id=942663151]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_amp1b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=311445948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1778644526]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 407.0
+offset_bottom = 135.0
+text = "were you rushing or were you dragging?"
+label_settings = SubResource("LabelSettings_csak8")
+
+[node name="Label2" type="Label" parent="." unique_id=897874647]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 78.0
+offset_right = 806.0
+offset_bottom = 204.0
+text = "rush/drag/perfect"
+label_settings = SubResource("LabelSettings_csak8")
+
+[node name="Button" type="Button" parent="." unique_id=650815279]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -211.0
+offset_right = 375.0
+offset_bottom = -64.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("2_mabgl")
+text = "try again?"
+
+[node name="Button2" type="Button" parent="." unique_id=1960586045]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -472.0
+offset_top = -250.0
+offset_right = -64.0
+offset_bottom = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("2_mabgl")
+text = "give up your
+music career"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

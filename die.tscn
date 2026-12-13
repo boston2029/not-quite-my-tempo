@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cg2i21b4vowd6"]
+
+[ext_resource type="Texture2D" uid="uid://cpuwfnmu33e7u" path="res://2026_12_12_0rs_Kleki.png" id="1_fl3nv"]
+[ext_resource type="Script" uid="uid://c2x2bacapdt5e" path="res://die.gd" id="1_qmayl"]
+[ext_resource type="AudioStream" uid="uid://yue30dv6d5br" path="res://floraphonic-bone-break-5-218513.mp3" id="2_gxo0y"]
+[ext_resource type="Texture2D" uid="uid://c868kiostsr5n" path="res://2026_12_06_0wm_Kleki.png" id="2_q3244"]
+[ext_resource type="Texture2D" uid="uid://bdymgpxuvfu88" path="res://2026_12_06_0wo_Kleki.png" id="3_qmayl"]
+[ext_resource type="AudioStream" uid="uid://doofnxl0dodgu" path="res://blipSelect.wav" id="6_kwyh5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q3244"]
+font_size = 68
+
+[sub_resource type="Animation" id="Animation_fl3nv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/202612120RsKleki:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.3253639, 1.3253639)]
+}
+
+[sub_resource type="Animation" id="Animation_gxo0y"]
+resource_name = "scary"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/202612120RsKleki:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.09979215, 0.0997921), Vector2(1.3253639, 1.3253639)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_muu1c"]
+_data = {
+&"RESET": SubResource("Animation_fl3nv"),
+&"scary": SubResource("Animation_gxo0y")
+}
+
+[node name="Die" type="Node2D" unique_id=197355383]
+script = ExtResource("1_qmayl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1888194360]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=557768008]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="202612120RsKleki" type="Sprite2D" parent="CanvasLayer" unique_id=308392957]
+position = Vector2(586, 322)
+scale = Vector2(1.3253639, 1.3253639)
+texture = ExtResource("1_fl3nv")
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=1236431797]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -251.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="whiteline" type="ColorRect" parent="CanvasLayer/ColorRect2" unique_id=1378590009]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+
+[node name="closed" type="Sprite2D" parent="CanvasLayer/ColorRect2" unique_id=199674309]
+position = Vector2(110, 123.00001)
+scale = Vector2(0.16805558, 0.16805555)
+texture = ExtResource("2_q3244")
+
+[node name="open" type="Sprite2D" parent="CanvasLayer/ColorRect2" unique_id=369099344]
+visible = false
+position = Vector2(110, 123)
+scale = Vector2(0.16805558, 0.16805555)
+texture = ExtResource("3_qmayl")
+
+[node name="Label" type="Label" parent="CanvasLayer/ColorRect2" unique_id=1602277842]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 49.0
+offset_right = 1138.0
+offset_bottom = 128.0
+text = "Not quite my tempo."
+label_settings = SubResource("LabelSettings_q3244")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=526451186]
+libraries/ = SubResource("AnimationLibrary_muu1c")
+autoplay = &"scary"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=88534933]
+stream = ExtResource("2_gxo0y")
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=834602628]
+stream = ExtResource("6_kwyh5")
